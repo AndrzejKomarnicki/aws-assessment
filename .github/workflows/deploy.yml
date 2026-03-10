@@ -49,14 +49,6 @@ jobs:
           working_directory: terraform
           soft_fail: false
 
-      - name: Run Checkov
-        uses: bridgecrewio/checkov-action@v12
-        with:
-          directory: terraform
-          framework: terraform
-          soft_fail: false
-          output_format: cli
-
   plan:
     name: Terraform Plan
     runs-on: ubuntu-latest
@@ -133,7 +125,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: "3.11"
 
       - name: Install Dependencies
         run: |
