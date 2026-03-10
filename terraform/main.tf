@@ -19,9 +19,9 @@ provider "aws" {
 }
 
 locals {
-  email          = "andrzej.kom@yahoo.com"
-  repo_url       = "https://github.com/AndrzejKomarnicki/aws-assessment"
-  sns_topic_arn  = "arn:aws:sns:us-east-1:637226132752:Candidate-Verification-Topic"
+  email         = "andrzej.kom@yahoo.com"
+  repo_url      = "https://github.com/AndrzejKomarnicki/aws-assessment"
+  sns_topic_arn = "arn:aws:sns:us-east-1:637226132752:Candidate-Verification-Topic"
 }
 
 # Cognito User Pool (us-east-1 only)
@@ -39,13 +39,13 @@ module "compute_us_east_1" {
   providers = {
     aws = aws.us_east_1
   }
-  region                  = "us-east-1"
-  cognito_user_pool_arn   = module.cognito.user_pool_arn
-  cognito_user_pool_id    = module.cognito.user_pool_id
-  cognito_client_id       = module.cognito.client_id
-  sns_topic_arn           = local.sns_topic_arn
-  user_email              = local.email
-  repo_url                = local.repo_url
+  region                = "us-east-1"
+  cognito_user_pool_arn = module.cognito.user_pool_arn
+  cognito_user_pool_id  = module.cognito.user_pool_id
+  cognito_client_id     = module.cognito.client_id
+  sns_topic_arn         = local.sns_topic_arn
+  user_email            = local.email
+  repo_url              = local.repo_url
 }
 
 # EU-WEST-1 Compute Stack
@@ -54,11 +54,11 @@ module "compute_eu_west_1" {
   providers = {
     aws = aws.eu_west_1
   }
-  region                  = "eu-west-1"
-  cognito_user_pool_arn   = module.cognito.user_pool_arn
-  cognito_user_pool_id    = module.cognito.user_pool_id
-  cognito_client_id       = module.cognito.client_id
-  sns_topic_arn           = local.sns_topic_arn
-  user_email              = local.email
-  repo_url                = local.repo_url
+  region                = "eu-west-1"
+  cognito_user_pool_arn = module.cognito.user_pool_arn
+  cognito_user_pool_id  = module.cognito.user_pool_id
+  cognito_client_id     = module.cognito.client_id
+  sns_topic_arn         = local.sns_topic_arn
+  user_email            = local.email
+  repo_url              = local.repo_url
 }
