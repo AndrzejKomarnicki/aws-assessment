@@ -37,7 +37,11 @@ resource "aws_subnet" "public" {
 }
 
 data "aws_availability_zones" "available" {
-  state = "available"
+  # Exclude zones that do not follow the standard AZ naming convention
+  filter {
+    name   = "zone-type"
+    values = ["availability-zone"]
+  }
 }
 
 resource "aws_route_table" "public" {
