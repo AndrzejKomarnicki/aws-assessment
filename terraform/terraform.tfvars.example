@@ -1,0 +1,14 @@
+# Example Terraform Variables
+# Copy this file to terraform.tfvars and customize as needed
+
+# Note: All variables have defaults in the main.tf file
+# This file is provided as a reference for customization
+
+# Example: Override the user email
+# user_email = "your.email@example.com"
+
+# Example: Override the repository URL
+# repo_url = "https://github.com/yourusername/your-repo"
+
+# Example: Override the SNS topic ARN (if you have your own)
+# sns_topic_arn = "arn:aws:sns:us-east-1:123456789012:YourTopic"
